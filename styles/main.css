@@ -1,0 +1,275 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: #f9f4e8;
+    color: #3e2723;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #5d4037;
+    color: #f5f5dc;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.hamburger {
+    background: transparent;
+    border: none;
+    color: #f5f5dc;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+nav ul.open {
+    display: flex;
+}
+
+nav a {
+    color: #f5f5dc;
+    text-decoration: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+.hero {
+    position: relative;
+    height: 60vh;
+    min-height: 300px;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(93, 64, 55, 0.85);
+    color: #f5f5dc;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.overlay h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+
+main > section {
+    padding: 2rem 1rem;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.6rem;
+    color: #d8c5b5
+}
+
+#productos {
+    background-color: #fff8f0;
+}
+
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card_image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.card_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card h3 {
+    padding: 1rem 1rem 0.5rem;
+    font-size: 1.2rem;
+    color: #5d4037;
+}
+
+.card p {
+    padding: 0 1rem 1rem;
+    color: #6d4c41;
+}
+
+
+#acerca, #contacto {
+    text-align: center;
+}
+
+#acerca p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #5d4037;
+}
+
+.contact-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.field {
+    text-align: left;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: bold;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+button {
+    background-color: #8d6e63;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #6d4c41;
+}
+
+.map-placeholder img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+footer {
+    background: #3e2723;
+    color: #f5f5dc;
+    text-align: center;
+    padding: 1rem;
+    margin-top: auto;
+}
+
+
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 1.5rem;
+        margin-top: 0;
+    }
+
+    header div {
+        padding-right: 2rem;
+    }
+
+    .cards-container {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+
+    .card {
+        flex: 1 1 calc(50% - 1rem);
+        max-width: 300px;
+    }
+
+    .contact-content {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact-content form {
+        flex: 1;
+    }
+
+    .map-placeholder {
+        flex: 1;
+        max-width: 300px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .card {
+        flex: 1 1 calc(33.333% - 1.5rem);
+    }
+
+    main > section {
+        padding: 3rem 2rem;
+    }
+}
